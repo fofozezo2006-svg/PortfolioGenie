@@ -1,0 +1,254 @@
+/* CreativeTemplate styles (CSS Modules only, no global html/body rules).
+   Rules that override Bootstrap are prefixed with `.template` so they win
+   regardless of which stylesheet loads first. */
+
+/* ---------- Theme ---------- */
+.template {
+  --bg: #0f172a;
+  --bg-alt: #0b1220;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #0dcaf0; /* same cyan as Bootstrap's "info" color */
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Navbar ---------- */
+.template .topbar {
+  --bs-navbar-hover-color: var(--accent);
+  --bs-navbar-active-color: var(--accent);
+
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navLink {
+  border-bottom: 2px solid transparent;
+}
+
+/* Added by the scroll spy for the section currently on screen */
+.navLinkActive {
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Buttons (hover lift on top of Bootstrap's variants) ---------- */
+.template .lift {
+  transition: all 0.2s ease;
+}
+
+.template .lift:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 6rem 0 5rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--accent);
+}
+
+.heroName {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+}
+
+.heroRole {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.heroText {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.avatar {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+}
+
+/* ---------- Sections (shared) ---------- */
+.section {
+  padding: 5rem 0;
+  scroll-margin-top: 70px; /* keeps titles visible below the sticky navbar */
+}
+
+.sectionAlt {
+  background: var(--bg-alt);
+}
+
+.sectionTitle {
+  margin-bottom: 2.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Accent underline */
+.sectionTitle::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: var(--accent);
+}
+
+.sectionNumber {
+  margin-right: 0.5rem;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--accent);
+}
+
+.emptyText {
+  color: var(--muted);
+}
+
+/* ---------- About ---------- */
+.bio {
+  margin: 0;
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--accent);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ---------- Skills ---------- */
+.template .skillBadge {
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.template .skillBadge:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Projects ---------- */
+.template .projectCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.template .projectCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.projectImg {
+  height: 200px;
+  object-fit: cover;
+}
+
+.projectText {
+  color: var(--muted);
+}
+
+/* ---------- Education timeline ---------- */
+.timelineItem {
+  position: relative;
+  padding: 0 0 2rem 1.5rem;
+  border-left: 2px solid var(--border);
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+/* Timeline dot, centered on the left border */
+.timelineItem::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.date {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.eduDegree {
+  margin: 0.25rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.eduInstitution {
+  color: var(--text);
+}
+
+.eduText {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Contact ---------- */
+.contactText {
+  max-width: 32rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.contactEmail {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.contactEmail:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+}
