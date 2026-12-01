@@ -1,0 +1,463 @@
+/* ==========================================================================
+   GlassTechTemplate: soft-gradient + glassmorphism
+   --------------------------------------------------------------------------
+   - CSS Modules only: NO global html/body rules.
+   - Every rule is prefixed with `.template` so it out-specifies Bootstrap
+     regardless of stylesheet import order.
+   ========================================================================== */
+
+/* ---------- Root wrapper + design tokens ---------- */
+.template {
+  --ink: #0f172a;
+  --body: #475569;
+  --sky: #0284c7;
+  --indigo: #4f46e5;
+  --accent-gradient: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.9);
+  --glass-blur: blur(12px);
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+
+  min-height: 100vh;
+  overflow-x: clip; /* clip (not hidden) so the sticky navbar keeps working */
+  color: var(--body);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.7;
+  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #f8fafc 100%);
+}
+
+/* ---------- Shared building blocks ---------- */
+.template .glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+}
+
+.template .heading {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.template .section {
+  /* keeps the section title visible below the sticky navbar after scrollIntoView */
+  scroll-margin-top: 80px;
+}
+
+.template .sectionEyebrow {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  color: var(--sky);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.template .sectionTitle {
+  position: relative;
+  margin-bottom: 2.5rem;
+  padding-bottom: 0.9rem;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.template .sectionTitle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+}
+
+/* ---------- Buttons ---------- */
+.template .btnPrimary {
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  background: var(--accent-gradient);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.template .btnPrimary:hover,
+.template .btnPrimary:focus-visible {
+  color: #fff;
+  background: var(--accent-gradient);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.38);
+}
+
+.template .btnGhost {
+  padding: 0.7rem 1.6rem;
+  border: 1px solid rgba(79, 70, 229, 0.35);
+  border-radius: 999px;
+  color: var(--indigo);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.6);
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.template .btnGhost:hover,
+.template .btnGhost:focus-visible {
+  color: var(--indigo);
+  background: #fff;
+  border-color: var(--indigo);
+  transform: translateY(-2px);
+}
+
+.template .btnSm {
+  padding: 0.4rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* ---------- Navbar ---------- */
+.template .glassNav {
+  padding: 0.75rem 0;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: var(--glass-border);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+}
+
+.template .glassNav .brand {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.template .glassNav .brandDot {
+  color: var(--sky);
+}
+
+.template .glassNav .navLink {
+  position: relative;
+  margin: 0 0.15rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--body);
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.template .glassNav .navLink:hover {
+  color: var(--ink);
+  background: rgba(2, 132, 199, 0.08);
+}
+
+.template .glassNav .navLink:global(.active) {
+  color: var(--indigo);
+  background: rgba(79, 70, 229, 0.1);
+}
+
+.template .glassNav .toggler {
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+.template .glassNav .toggler:focus {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* ---------- Hero ---------- */
+.template .hero {
+  display: flex;
+  align-items: center;
+  min-height: 88vh;
+  padding: 3rem 0;
+}
+
+.template .rolePill {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  border-radius: 999px;
+  color: var(--sky);
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(2, 132, 199, 0.1);
+}
+
+.template .heroName {
+  color: var(--ink);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.template .heroName span {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.template .lead {
+  max-width: 34rem;
+  color: var(--body);
+  font-size: 1.15rem;
+}
+
+/* Avatar + floating accent shape behind it */
+.template .avatarWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.template .blob {
+  position: absolute;
+  inset: 8%;
+  border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  background: linear-gradient(
+    135deg,
+    rgba(2, 132, 199, 0.35),
+    rgba(79, 70, 229, 0.35)
+  );
+  filter: blur(28px);
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.template .avatar {
+  position: relative;
+  width: 70%;
+  height: 70%;
+  object-fit: cover;
+  border: 6px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+}
+
+/* ---------- About ---------- */
+.template .aboutText {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.template .factList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.template .factItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.template .factItem:last-child {
+  border-bottom: 0;
+}
+
+.template .factLabel {
+  color: var(--body);
+  font-size: 0.9rem;
+}
+
+.template .factValue {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* ---------- Skills ---------- */
+.template .skillPill {
+  padding: 0.6rem 1.15rem;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  color: var(--sky);
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: rgba(2, 132, 199, 0.1);
+  cursor: default;
+  transition: transform 0.25s ease, color 0.25s ease,
+    background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.template .skillPill:hover {
+  color: var(--indigo);
+  background: rgba(79, 70, 229, 0.12);
+  border-color: rgba(79, 70, 229, 0.4);
+  transform: scale(1.07);
+}
+
+/* ---------- Projects ---------- */
+.template .projectCard {
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.template .projectCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12),
+    0 18px 40px rgba(79, 70, 229, 0.18);
+}
+
+.template .projectImg {
+  height: 190px;
+  object-fit: cover;
+}
+
+.template .projectTitle {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.template .projectText {
+  color: var(--body);
+  font-size: 0.95rem;
+}
+
+/* ---------- Education ---------- */
+.template .eduCard {
+  padding: 1.5rem;
+  border-left: 4px solid var(--sky);
+}
+
+.template .eduYears {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  color: var(--indigo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(79, 70, 229, 0.1);
+}
+
+.template .eduInstitution {
+  color: var(--sky);
+  font-weight: 600;
+}
+
+/* ---------- Contact ---------- */
+.template .contactCard {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.template .contactEmail {
+  display: inline-block;
+  color: var(--sky);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.template .contactEmail:hover {
+  color: var(--indigo);
+}
+
+/* ---------- Footer ---------- */
+.template .footer {
+  padding: 1.75rem 0;
+  color: var(--body);
+  font-size: 0.9rem;
+  text-align: center;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-top: var(--glass-border);
+}
+
+.template .footer strong {
+  color: var(--ink);
+}
+
+/* ---------- Animations ---------- */
+
+/* 1) Soft up-and-down drift for the hero accent shape */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(6deg);
+  }
+}
+
+/* 2) Fade-in entrance (staggered with the delay helpers below) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.template .fadeIn {
+  animation: fadeUp 0.8s ease both;
+}
+
+.template .delay1 {
+  animation-delay: 0.15s;
+}
+
+.template .delay2 {
+  animation-delay: 0.3s;
+}
+
+.template .delay3 {
+  animation-delay: 0.45s;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .template .blob,
+  .template .fadeIn {
+    animation: none;
+  }
+
+  .template .projectCard,
+  .template .skillPill,
+  .template .btnPrimary,
+  .template .btnGhost {
+    transition: none;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 991.98px) {
+  .template .hero {
+    min-height: auto;
+    padding: 2.5rem 0 3rem;
+    text-align: center;
+  }
+
+  .template .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .template .avatarWrap {
+    max-width: 260px;
+    margin-bottom: 2rem;
+  }
+}
