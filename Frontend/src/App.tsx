@@ -14,11 +14,13 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import VerifyResetCodePage from "./pages/VerifyResetCodePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import NavBar from "./components/NavBar";
+import ModernTemplate from "./templates/ModernTemplate";
 function App() {
 
   return (
     <>
     <NavBar/>
+    <ModernTemplate/>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />

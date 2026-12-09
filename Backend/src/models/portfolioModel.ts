@@ -53,7 +53,7 @@ const portfolioSchema = new Schema(
       lowercase: true,
     },
     description: String,
-
+    
     user: {
       type: Schema.Types.ObjectId,
       ref: "User",
