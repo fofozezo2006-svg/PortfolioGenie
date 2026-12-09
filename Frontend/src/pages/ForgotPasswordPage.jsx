@@ -17,7 +17,6 @@ const ForgotPasswordPage = () => {
 
     setError("");
     setLoading(true);
-
     try {
       await forgotPassword(email);
 
@@ -25,6 +24,7 @@ const ForgotPasswordPage = () => {
         `/verify-reset-code?email=${encodeURIComponent(email)}`
       );
     } catch (err) {
+      console.log(err);
       setError(
         err.response?.data?.message ||
         "Unable to send the reset code."

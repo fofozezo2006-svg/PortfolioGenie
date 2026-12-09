@@ -63,6 +63,7 @@ export const verifyResetCode = async (req, res, next) => {
 // @route patch /api/v1/auth/resetPassword
 // @access public
 export const resetPassword = async (req, res, next) => {
+    console.log("reset password controller called")
     const token = await authService.resetPassword(req);
     if (token) {
         res.status(200).json({ token })

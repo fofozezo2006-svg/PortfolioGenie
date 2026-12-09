@@ -1,5 +1,5 @@
 import { Container, Button } from "react-bootstrap";
-import styles from "../templates/ModernTemplate.module.css";
+import styles from "../ModernTemplate.module.css";
 
 function ContactSection({ profile }) {
   return (

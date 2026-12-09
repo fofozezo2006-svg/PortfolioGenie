@@ -1,0 +1,79 @@
+:root {
+  --paper: #F5EDD6;
+  --ink: #1D2433;
+  --red: #D8472B;
+  --card-white: #FFFBF0;
+
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.protected-loading {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: var(--paper);
+}
+
+.protected-loading-card {
+  width: 100%;
+  max-width: 380px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 45px 30px;
+
+  background: var(--card-white);
+  border: 1px solid rgba(29, 36, 51, 0.1);
+  border-radius: 12px;
+
+  box-shadow: 0 15px 40px rgba(29, 36, 51, 0.07);
+}
+
+.protected-icon {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 25px;
+
+  background: rgba(216, 71, 43, 0.1);
+  color: var(--red);
+
+  border-radius: 50%;
+}
+
+.protected-spinner {
+  margin-bottom: 20px;
+  color: var(--red);
+
+  animation: protected-spin 1s linear infinite;
+}
+
+.protected-loading-card h2 {
+  margin-bottom: 10px;
+
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.protected-loading-card p {
+  color: #858077;
+  font-size: 13px;
+  text-align: center;
+}
+
+@keyframes protected-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

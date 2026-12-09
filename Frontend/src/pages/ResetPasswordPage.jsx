@@ -35,9 +35,7 @@ const ResetPasswordPage = () => {
         throw new Error("Password reset failed.");
       }
 
-      localStorage.setItem("token", response.token);
-
-      navigate("/dashboard");
+      navigate("/login");
     } catch (err) {
       setError(
         err.response?.data?.message ||

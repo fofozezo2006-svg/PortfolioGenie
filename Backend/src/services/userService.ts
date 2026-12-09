@@ -1,13 +1,15 @@
 import User from "../models/userModel.js";
 import bcrypt from "bcrypt"
 
-export const userSignup = (body)=>{
-    return User.create({ name: body.name, email: body.email, password: body.password, phone: body.phone});
+export const userSignup = (body) => {
+    return User.create({ name: body.name, email: body.email, password: body.password, phone: body.phone });
 
 }
 
 export const getUser = (id: string) => {
-    return User.findById(id);
+    return User.findById(id).select(
+        "-passwordResetCode -passwordResetExpires -passwordResetVerified"
+    );
 }
 
 export const getUserByEmail = (email) => {
@@ -15,11 +17,11 @@ export const getUserByEmail = (email) => {
 }
 
 export const updateLoggedUser = (id: string, body) => {
-    return User.findOneAndUpdate({ _id: id }, { name: body.name, slug: body.slug, email: body.email, phone: body.phone, profileImg: body.profileImg,}, { returnDocument: "after" });
+    return User.findOneAndUpdate({ _id: id }, { name: body.name, slug: body.slug, email: body.email, phone: body.phone, profileImg: body.profileImg, }, { returnDocument: "after" });
 }
 
-export const deleteLoggedUser = (id:string)=>{
-    return User.findByIdAndUpdate(id,{active: false},{returnDocument: "after"});
+export const deleteLoggedUser = (id: string) => {
+    return User.findByIdAndDelete(id);
 }
 
 export const changeUserPassword = async (id: string, body) => {

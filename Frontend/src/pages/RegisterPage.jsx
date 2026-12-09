@@ -6,6 +6,7 @@ import AuthInput from "../components/AuthInput";
 import AuthButton from "../components/AuthButton";
 
 const RegisterPage = () => {
+  console.log(import.meta.env.VITE_API_URL);
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -36,7 +37,6 @@ const RegisterPage = () => {
     }
 
     setLoading(true);
-
     try {
       const response = await register(form);
 
@@ -48,8 +48,9 @@ const RegisterPage = () => {
 
       navigate("/dashboard");
     } catch (err) {
+      console.log(err.response);
       setError(
-        err.response?.data?.message ||
+        err.response?.data?.errors[0].msg ||
         "Registration failed. Please try again."
       );
     } finally {

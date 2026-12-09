@@ -30,7 +30,9 @@ export interface AuthResponse {
 }
 
 export const register = async (data: RegisterData) => {
+  console.log("register called with data:", data);
   const response = await api.post<AuthResponse>("/auth/signup", data);
+  console.log(response)
   return response.data;
 };
 
@@ -40,6 +42,7 @@ export const login = async (data: LoginData) => {
 };
 
 export const forgotPassword = async (email: string) => {
+  console.log("forgotPassword called with email:", email);
   const response = await api.post("/auth/forgotPassword", { email });
   return response.data;
 };

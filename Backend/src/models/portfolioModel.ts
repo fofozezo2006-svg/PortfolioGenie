@@ -39,6 +39,24 @@ const educationSchema = new Schema({
   description: String,
 });
 
+const profileSchema = new Schema({
+  name: {
+    type: String,
+    required: true,
+  },
+  skills: {
+    type: [String],
+    default: [],
+  },
+  bio: String,
+  linkedinProfile: String,
+  githubProfile: String,
+  email: String,
+  jobTitle: String,
+  imageUrl: String,
+})
+
+
 const portfolioSchema = new Schema(
   {
     title: {
@@ -53,7 +71,7 @@ const portfolioSchema = new Schema(
       lowercase: true,
     },
     description: String,
-    
+
     user: {
       type: Schema.Types.ObjectId,
       ref: "User",
@@ -62,7 +80,7 @@ const portfolioSchema = new Schema(
 
     template: {
       type: String,
-      enum: ["modern", "minimal", "creative"],
+      enum: ["modern", "warm-editorial", "creative", "glass-tech"],
       default: "modern",
     },
 
@@ -74,6 +92,8 @@ const portfolioSchema = new Schema(
     projects: [projectSchema],
 
     education: [educationSchema],
+
+  profile: profileSchema,
   },
   {
     timestamps: true,

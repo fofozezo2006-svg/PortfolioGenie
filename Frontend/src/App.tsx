@@ -13,43 +13,55 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import VerifyResetCodePage from "./pages/VerifyResetCodePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
-import NavBar from "./components/NavBar";
+import MainLayout from "./components/MainLayout";
+import GlassTechTemplate from "./templates/template4/GlassTechTemplate.jsx";
 function App() {
 
   return (
     <>
-    <NavBar/>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        {/* Pages without Navbar */}
+        <Route path="/test1" element={<GlassTechTemplate />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/verify-reset-code" element={<VerifyResetCodePage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
 
+        {/* Pages with Navbar */}
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<LandingPage />} />
+        </Route>
+
+        // Public Portfolio Page
+        <Route path="/portfolio/:slug" element={<PublicPortfolioPage />} />
+
+        {/* Protected Pages */}
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+
           <Route
             path="/dashboard/portfolios"
             element={<MyPortfoliosPage />}
           />
+
           <Route
             path="/dashboard/portfolios/new"
             element={<TemplateSelectionPage />}
           />
+
           <Route
             path="/dashboard/portfolios/:id/edit"
             element={<PortfolioEditorPage />}
           />
+
           <Route
             path="/dashboard/settings"
             element={<AccountSettingsPage />}
           />
         </Route>
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/verify-reset-code" element={<VerifyResetCodePage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/portfolio/:slug" element={<PublicPortfolioPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-
     </>
   )
 }

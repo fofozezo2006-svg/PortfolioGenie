@@ -1,5 +1,5 @@
 import { Container, Row, Col } from "react-bootstrap";
-import styles from "../templates/ModernTemplate.module.css";
+import styles from "../ModernTemplate.module.css";
 
 // Dates arrive as ISO strings (or Date objects) from the backend
 const formatDate = (date) =>
