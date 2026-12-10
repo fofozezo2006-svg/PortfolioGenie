@@ -1,0 +1,113 @@
+/* Everything is scoped to .not-found-page so nothing leaks into other pages */
+.not-found-page {
+  --paper: #F5EDD6;
+  --ink: #1D2433;
+  --red: #D8472B;
+  --card-white: #FFFBF0;
+  width: 100%;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.not-found-page .nf-header {
+  border-bottom: 2px solid var(--ink);
+}
+
+.not-found-page .nf-footer {
+  border-top: 2px solid var(--ink);
+}
+
+.not-found-page .nf-brand {
+  color: var(--ink);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.not-found-page .nf-card {
+  background: var(--card-white);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.not-found-page .nf-badge {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 0.2rem 0.75rem;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  transform: rotate(-3deg);
+}
+
+.not-found-page .nf-code {
+  margin: 0.5rem 0 0;
+  color: var(--red);
+  font-size: clamp(5.5rem, 22vw, 9rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.not-found-page .nf-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+
+.not-found-page .nf-text {
+  max-width: 38ch;
+  margin: 1rem auto 2rem;
+  line-height: 1.6;
+}
+
+.not-found-page .nf-btn.btn {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 0.65rem 1.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.not-found-page .nf-btn-primary.btn,
+.not-found-page .nf-btn-primary.btn:hover,
+.not-found-page .nf-btn-primary.btn:active {
+  background: var(--red);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.not-found-page .nf-btn-secondary.btn,
+.not-found-page .nf-btn-secondary.btn:hover,
+.not-found-page .nf-btn-secondary.btn:active {
+  background: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.not-found-page .nf-btn.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.not-found-page .nf-btn.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.not-found-page a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-page .nf-btn.btn {
+    transition: none;
+  }
+}
