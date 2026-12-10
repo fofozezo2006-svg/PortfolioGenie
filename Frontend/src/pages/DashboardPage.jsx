@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { Button, Col, Row } from "react-bootstrap";
 import Topbar from "../components/dashboard/Topbar";
 import Sidebar from "../components/dashboard/Sidebar";
 import StatCard from "../components/dashboard/StatCard";
 import PortfolioCard from "../components/dashboard/PortfolioCard";
-import '../components/dashboard/dashboard.css';
+import '../components/dashboard/dashboard.css'
+import '../components/dashboard/pageLinks.js'
 
 const userName = "Ahmed";
 
@@ -15,15 +17,16 @@ const portfolios = [
 ];
 
 export default function Dashboard() {
+  const [active, setActive] = useState("Dashboard");
   const total = portfolios.length;
   const published = portfolios.filter((p) => p.status === "Published").length;
   const recent = portfolios.slice(0, 2);
 
   return (
     <>
-      <Topbar userName={userName} />
+      <Topbar userName={userName} active={active} onSelect={setActive} />
       <div className="pg-body">
-        <Sidebar />
+        <Sidebar active={active} onSelect={setActive} />
         <main className="pg-main">
           <h1>Welcome back, {userName}!</h1>
           <p className="pg-subtitle">Manage your developer portfolios.</p>
@@ -43,7 +46,6 @@ export default function Dashboard() {
               <Col xs={12} sm={6} xl={4} key={p.id}>
                 <PortfolioCard
                   name={p.name}
-                  status={p.status}
                   onEdit={() => console.log("Edit", p.id)}
                 />
               </Col>
