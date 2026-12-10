@@ -14,7 +14,6 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import VerifyResetCodePage from "./pages/VerifyResetCodePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import MainLayout from "./components/MainLayout";
-import GlassTechTemplate from "./templates/template2/GlassTechTemplate.jsx";
 function App() {
 
   return (
