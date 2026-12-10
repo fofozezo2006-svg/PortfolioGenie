@@ -1,0 +1,15 @@
+.cta-btn{
+    background-color: var(--paper);
+    color: var(--ink);
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 10px;
+    border: none;
+    border-radius: 0;
+    transition: all 0.3s ease ;
+}
+.cta-btn:hover{
+    transform:scale(1.1);
+    background-color: var(--paper);
+    color: var(--ink);
+}
