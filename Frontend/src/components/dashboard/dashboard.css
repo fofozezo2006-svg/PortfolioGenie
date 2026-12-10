@@ -1,4 +1,4 @@
-  /* ---------- shared pieces ---------- */
+/* ---------- shared pieces ---------- */
 .pg-btn {
   background: var(--red);
   color: #fff;
@@ -105,7 +105,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--gold);
+  background-color: var(--gold, #E8B430);
   border: 2px solid var(--ink);
   display: inline-flex;
   align-items: center;
@@ -182,17 +182,6 @@
 
 .pg-portfolio { padding: 1.2rem 1.4rem; }
 .pg-portfolio h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
-
-.pg-status {
-  display: inline-block;
-  border: 2px solid var(--ink);
-  padding: 0.1rem 0.6rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-.pg-status.published { background: var(--red); color: #fff; }
-.pg-status.draft { background: var(--gold); color: var(--ink); }
 
 .pg-actions {
   display: flex;
