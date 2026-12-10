@@ -1,14 +1,17 @@
 import { Container, Row, Col } from "react-bootstrap";
-import styles from "../ModernTemplate.module.css";
+import styles from "../CreativeTemplate.module.css";
 
 function AboutSection({ profile }) {
   return (
-    <section id="about" className={`${styles.section} py-5`}>
+    <section id="creative-about" className={styles.section}>
       <Container>
-        <h2 className="text-center mb-4">About</h2>
-        <Row className="justify-content-center">
-          <Col md={8}>
-            <p className="text-center fs-5">{profile.bio}</p>
+        <h2 className={styles.sectionTitle}>
+          <span className={styles.sectionNumber}>01.</span>About
+        </h2>
+
+        <Row>
+          <Col lg={8}>
+            <p className={styles.bio}>{profile.bio}</p>
           </Col>
         </Row>
       </Container>

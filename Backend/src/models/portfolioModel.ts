@@ -81,8 +81,8 @@ const portfolioSchema = new Schema(
 
     template: {
       type: String,
-      enum: ["modern", "warm-editorial", "creative", "glass-tech"],
-      default: "modern",
+      enum: ["creative", "glass-tech"],
+      default: "creative",
     },
 
     isPublished: {

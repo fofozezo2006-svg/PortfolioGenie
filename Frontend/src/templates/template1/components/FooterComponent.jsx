@@ -1,8 +1,9 @@
 import { Container } from "react-bootstrap";
+import styles from "../CreativeTemplate.module.css";
 
 function FooterComponent({ name }) {
   return (
-    <footer className="bg-dark text-white text-center py-3">
+    <footer className={styles.footer}>
       <Container>
         <small>
           &copy; {new Date().getFullYear()} {name}. All rights reserved.

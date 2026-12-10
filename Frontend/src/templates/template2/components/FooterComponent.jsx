@@ -1,16 +1,15 @@
 import { Container } from "react-bootstrap";
-import styles from "../CreativeTemplate.module.css";
+import styles from "../GlassTechTemplate.module.css";
 
-function FooterComponent({ name }) {
+export default function FooterComponent({ name }) {
   return (
     <footer className={styles.footer}>
       <Container>
         <small>
-          &copy; {new Date().getFullYear()} {name}. All rights reserved.
+          &copy; {new Date().getFullYear()} <strong>{name}</strong>. All rights
+          reserved.
         </small>
       </Container>
     </footer>
   );
 }
-
-export default FooterComponent;

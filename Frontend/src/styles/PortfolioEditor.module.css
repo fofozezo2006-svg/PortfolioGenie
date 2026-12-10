@@ -1,31 +1,65 @@
-.page { --paper: #F5EDD6; --ink: #1D2433; --red: #D8472B; --card-white: #FFFBF0;
-  min-height: 100vh; background: var(--paper); color: var(--ink);
-  font-family: Georgia, 'Times New Roman', Times, serif; }
-.page * { box-sizing: border-box; }
-.page a { color: inherit; }
-.page button { font: inherit; cursor: pointer; margin: 4px 6px 4px 0; padding: 8px 14px;
-  background: var(--card-white); color: var(--ink); border: 1px solid var(--ink); border-radius: 4px; }
-.page button:disabled { opacity: .5; cursor: wait; }
-.page .primary { background: var(--red); border-color: var(--red); color: var(--card-white); }
-.page :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 2px solid var(--ink); }
+/* .page only handles layout and background. It sets no variables, fonts or colors,
+   so nothing inherits into the template preview. */
+.page { min-height: 100vh; background: #F5EDD6; }
+
+/* Editor chrome: variables, font and color are scoped here, not on .page */
+.bar, .editor, .card {
+  --ed-ink: #1D2433;
+  --ed-red: #D8472B;
+  --ed-card: #FFFBF0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  color: var(--ed-ink);
+}
+.bar *, .editor *, .card * { box-sizing: border-box; }
+.bar a, .card a { color: inherit; }
+
+.bar button, .editor button {
+  font: inherit; cursor: pointer; margin: 4px 6px 4px 0; padding: 8px 14px;
+  background: var(--ed-card); color: var(--ed-ink);
+  border: 1px solid var(--ed-ink); border-radius: 4px;
+}
+.bar button:disabled, .editor button:disabled { opacity: .5; cursor: wait; }
+.bar .primary { background: var(--ed-red); border-color: var(--ed-red); color: var(--ed-card); }
+.bar :focus-visible, .editor :focus-visible { outline: 3px solid var(--ed-red); outline-offset: 2px; }
+
+.bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 12px 24px; border-bottom: 2px solid var(--ed-ink);
+}
 .split { display: grid; grid-template-columns: minmax(300px, 2fr) 3fr; }
 .full { display: block; }
-.editor { padding: 24px; border-right: 2px solid var(--ink); }
+
+.editor { padding: 24px; border-right: 2px solid var(--ed-ink); }
 .editor h2 { margin: 28px 0 8px; font-size: 1.1rem; }
 .editor label { display: block; margin-bottom: 12px; }
-.editor input, .editor textarea { display: block; width: 100%; margin: 4px 0 8px; padding: 9px; font: inherit;
-  color: var(--ink); background: var(--card-white); border: 1px solid var(--ink); border-radius: 4px; }
-.editor fieldset { margin: 0 0 12px; border: 1px solid var(--ink); border-radius: 4px; }
-.preview { padding: 32px 24px; }
-.card { max-width: 560px; margin: 0 auto; padding: 32px; text-align: center; background: var(--card-white);
-  border: 1px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); overflow-wrap: anywhere; }
-.card h3 { text-align: left; color: var(--red); margin-top: 28px; }
+.editor input, .editor textarea {
+  display: block; width: 100%; margin: 4px 0 8px; padding: 9px; font: inherit;
+  color: var(--ed-ink); background: var(--ed-card);
+  border: 1px solid var(--ed-ink); border-radius: 4px;
+}
+.editor fieldset { margin: 0 0 12px; border: 1px solid var(--ed-ink); border-radius: 4px; }
+
+/* No padding here, so a template fills the preview edge to edge.
+   min-width: 0 stops wide templates from blowing out the grid column. */
+.preview { padding: 0; min-width: 0; }
+
+/* Fallback card, only shown when no template is selected */
+.card {
+  max-width: 560px; margin: 32px auto; padding: 32px; text-align: center;
+  background: var(--ed-card); border: 1px solid var(--ed-ink);
+  box-shadow: 8px 8px 0 var(--ed-ink); overflow-wrap: anywhere;
+}
+.card h3 { text-align: left; color: var(--ed-red); margin-top: 28px; }
 .card h3 ~ p { text-align: left; }
 .avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
 .shot { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.project { text-align: left; border: 1px solid var(--ink); padding: 12px; margin-bottom: 12px; }
-@media (max-width: 760px) { .split { grid-template-columns: 1fr; } .editor { border-right: 0; } }
+.project { text-align: left; border: 1px solid var(--ed-ink); padding: 12px; margin-bottom: 12px; }
+
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .editor { border-right: 0; }
+}
+
 /* transform keeps a fixed navbar inside the preview */
-.frame { height: 80vh; transform: translateZ(0); overflow: hidden; border: 1px solid var(--ink); }
+.frame { height: 80vh; transform: translateZ(0); overflow: hidden; border: 1px solid var(--ed-ink); }
 .scroll { height: 100%; overflow: auto; }

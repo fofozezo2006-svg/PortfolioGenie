@@ -6,11 +6,19 @@ import AppError from "./errors/AppError.js";
 import {errorHandler} from "./errors/errorHandler.js";
 import router from "./routes/index.js";
 import path from "path";
+import fs from "fs";
 const app = express();
 
 //middlewares
 app.use(express.json());
-app.use(express.static(path.join(process.cwd(), "uploads")));
+const uploadsPath = path.join(process.cwd(), "uploads");
+
+console.log("Current working directory:", process.cwd());
+console.log("Uploads directory:", uploadsPath);
+console.log("Directory exists:", fs.existsSync(uploadsPath));
+
+app.use("/uploads", express.static(uploadsPath));
+  
 app.use(cors())
 app.use(errorHandler);
 app.use(router);

@@ -7,14 +7,14 @@ import MyPortfoliosPage from "./pages/MyPortfoliosPage";
 import TemplateSelectionPage from "./pages/TemplateSelectionPage";
 import PortfolioEditorPage from "./pages/PortfolioEditorPage.js";
 import AccountSettingsPage from "./pages/AccountSettingsPage";
-import PublicPortfolioPage from "./pages/PublicPortfolioPage";
+import PublicPortfolioPage from "./pages/PublicPortfolioPage.js";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import VerifyResetCodePage from "./pages/VerifyResetCodePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import MainLayout from "./components/MainLayout";
-import GlassTechTemplate from "./templates/template4/GlassTechTemplate.jsx";
+import GlassTechTemplate from "./templates/template2/GlassTechTemplate.jsx";
 function App() {
 
   return (
@@ -48,11 +48,6 @@ function App() {
           <Route
             path="/dashboard/portfolios/new"
             element={<TemplateSelectionPage />}
-          />
-
-          <Route
-            path="/dashboard/portfolios/edit"
-            element={<PortfolioEditorPage templateName="space" />} // Replace with actual template name if different
           />
 
           <Route

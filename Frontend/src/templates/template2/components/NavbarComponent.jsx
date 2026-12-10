@@ -1,88 +1,83 @@
-import { useState, useEffect } from "react";
-import { Navbar, Nav, Container } from "react-bootstrap";
-import styles from "../CreativeTemplate.module.css";
+import { useEffect, useState } from "react";
+import { Container, Navbar, Nav } from "react-bootstrap";
+import styles from "../GlassTechTemplate.module.css";
 
-const links = [
-  { id: "creative-about", label: "About" },
-  { id: "creative-skills", label: "Skills" },
-  { id: "creative-projects", label: "Projects" },
-  { id: "creative-education", label: "Education" },
-  { id: "creative-contact", label: "Contact" },
-];
+// Pixels from the top of the viewport where a section counts as "current".
+const SPY_OFFSET = 120;
 
-// Smooth scroll done in JS so no global `html { scroll-behavior }` is needed,
-// and the host app's URL hash / router is left untouched.
-function scrollToId(event, id) {
-  event.preventDefault();
-  const element = document.getElementById(id);
-  if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
-}
+export default function NavbarComponent({ name, links }) {
+  const [activeId, setActiveId] = useState(links[0]?.id);
+  const [expanded, setExpanded] = useState(false);
 
-function NavbarComponent({ logo }) {
-  // id of the section currently on screen ("" = top of the page)
-  const [activeId, setActiveId] = useState("");
-
-  // Scroll spy: update the active link whenever the page scrolls
+  // Scroll spy: on every scroll, the last section whose top has passed the
+  // offset line becomes the active link.
   useEffect(() => {
-    const updateActiveLink = () => {
-      // At the very bottom, always highlight the last link (Contact)
-      const reachedBottom =
-        window.scrollY > 0 &&
-        window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 5;
+    const handleScroll = () => {
+      let current = links[0]?.id;
 
-      if (reachedBottom) {
-        setActiveId(links[links.length - 1].id);
-        return;
-      }
-
-      // Otherwise, the active section is the last one whose top
-      // has scrolled past 120px from the top of the viewport
-      let current = "";
-      links.forEach((link) => {
-        const section = document.getElementById(link.id);
-        if (section && section.getBoundingClientRect().top <= 120) {
-          current = link.id;
+      links.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= SPY_OFFSET) {
+          current = id;
         }
       });
+
+      // At the very bottom, short last sections never reach the offset line.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) current = links[links.length - 1]?.id;
+
       setActiveId(current);
     };
 
-    updateActiveLink(); // run once on mount
-    window.addEventListener("scroll", updateActiveLink);
-    return () => window.removeEventListener("scroll", updateActiveLink);
-  }, []);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [links]);
+
+  // Smooth scroll to a section and close the mobile menu.
+  const handleNavClick = (event, id) => {
+    event.preventDefault();
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setExpanded(false);
+  };
 
   return (
     <Navbar
-      variant="dark"
       expand="lg"
       sticky="top"
-      collapseOnSelect
-      className={styles.topbar}
+      expanded={expanded}
+      onToggle={setExpanded}
+      className={styles.glassNav}
     >
       <Container>
         <Navbar.Brand
-          href="#creative-top"
-          onClick={(e) => scrollToId(e, "creative-top")}
+          href="#glass-home"
+          className={styles.brand}
+          onClick={(e) => handleNavClick(e, links[0].id)}
         >
-          {logo || "LOGO"}
+          {name}
+          <span className={styles.brandDot}>.</span>
         </Navbar.Brand>
 
-        <Navbar.Toggle aria-controls="creative-navbar" />
-        <Navbar.Collapse id="creative-navbar">
+        <Navbar.Toggle
+          aria-controls="glass-nav-collapse"
+          className={styles.toggler}
+        />
+
+        <Navbar.Collapse id="glass-nav-collapse">
           <Nav className="ms-auto">
-            {links.map((link) => (
+            {links.map(({ id, label }) => (
               <Nav.Link
-                key={link.id}
-                href={`#${link.id}`}
-                active={activeId === link.id}
-                onClick={(e) => scrollToId(e, link.id)}
-                className={`${styles.navLink} ${
-                  activeId === link.id ? styles.navLinkActive : ""
-                }`}
+                key={id}
+                href={`#${id}`}
+                active={activeId === id}
+                className={styles.navLink}
+                onClick={(e) => handleNavClick(e, id)}
               >
-                {link.label}
+                {label}
               </Nav.Link>
             ))}
           </Nav>
@@ -91,5 +86,3 @@ function NavbarComponent({ logo }) {
     </Navbar>
   );
 }
-
-export default NavbarComponent;

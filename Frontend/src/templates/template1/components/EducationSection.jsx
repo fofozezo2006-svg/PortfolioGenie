@@ -1,5 +1,5 @@
 import { Container, Row, Col } from "react-bootstrap";
-import styles from "../ModernTemplate.module.css";
+import styles from "../CreativeTemplate.module.css";
 
 // Dates arrive as ISO strings (or Date objects) from the backend
 const formatDate = (date) =>
@@ -10,28 +10,35 @@ const formatDate = (date) =>
       })
     : "Present";
 
-function EducationSection({ education }) {
+function EducationSection({ education = [] }) {
   return (
-    <section id="education" className={`${styles.section} py-5 bg-light`}>
+    <section
+      id="creative-education"
+      className={`${styles.section} ${styles.sectionAlt}`}
+    >
       <Container>
-        <h2 className="text-center mb-4">Education</h2>
+        <h2 className={styles.sectionTitle}>
+          <span className={styles.sectionNumber}>04.</span>Education
+        </h2>
 
         {education.length === 0 && (
-          <p className="text-center text-muted">No education added yet.</p>
+          <p className={styles.emptyText}>No education added yet.</p>
         )}
 
-        <Row className="justify-content-center">
-          <Col md={8}>
-            {education.map((item) => (
-              <div key={item._id} className={styles.timelineItem}>
-                <h5 className="mb-0">
-                  {item.degree} in {item.field}
-                </h5>
-                <div className="text-primary">{item.institution}</div>
-                <small className="text-muted">
-                  {formatDate(item.startDate)} - {formatDate(item.endDate)}
+        <Row>
+          <Col lg={8}>
+            {education.map((item, index) => (
+              <div key={item._id ?? index} className={styles.timelineItem}>
+                <small className={styles.date}>
+                  {formatDate(item.startDate)} – {formatDate(item.endDate)}
                 </small>
-                {item.description && <p className="mt-2 mb-0">{item.description}</p>}
+                <h3 className={styles.eduDegree}>
+                  {item.degree} in {item.field}
+                </h3>
+                <div className={styles.eduInstitution}>{item.institution}</div>
+                {item.description && (
+                  <p className={styles.eduText}>{item.description}</p>
+                )}
               </div>
             ))}
           </Col>

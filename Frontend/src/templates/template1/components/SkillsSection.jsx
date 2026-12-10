@@ -1,14 +1,25 @@
 import { Container, Badge } from "react-bootstrap";
-import styles from "../ModernTemplate.module.css";
+import styles from "../CreativeTemplate.module.css";
 
-function SkillsSection({ skills }) {
+function SkillsSection({ skills = [] }) {
   return (
-    <section id="skills" className={`${styles.section} py-5 bg-light`}>
-      <Container className="text-center">
-        <h2 className="mb-4">Skills</h2>
-        <div className="d-flex flex-wrap justify-content-center gap-2">
+    <section
+      id="creative-skills"
+      className={`${styles.section} ${styles.sectionAlt}`}
+    >
+      <Container>
+        <h2 className={styles.sectionTitle}>
+          <span className={styles.sectionNumber}>02.</span>Skills
+        </h2>
+
+        {skills.length === 0 && (
+          <p className={styles.emptyText}>No skills added yet.</p>
+        )}
+
+        <div className="d-flex flex-wrap gap-3">
           {skills.map((skill) => (
-            <Badge key={skill} pill bg="primary" className="fs-6 px-3 py-2">
+            // bg="none" stops react-bootstrap from adding its default blue background
+            <Badge key={skill} pill bg="none" className={styles.skillBadge}>
               {skill}
             </Badge>
           ))}
