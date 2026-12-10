@@ -5,7 +5,7 @@ import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage";
 import MyPortfoliosPage from "./pages/MyPortfoliosPage";
 import TemplateSelectionPage from "./pages/TemplateSelectionPage";
-import PortfolioEditorPage from "./pages/PortfolioEditorPage";
+import PortfolioEditorPage from "./pages/PortfolioEditorPage.js";
 import AccountSettingsPage from "./pages/AccountSettingsPage";
 import PublicPortfolioPage from "./pages/PublicPortfolioPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -51,8 +51,8 @@ function App() {
           />
 
           <Route
-            path="/dashboard/portfolios/:id/edit"
-            element={<PortfolioEditorPage />}
+            path="/dashboard/portfolios/edit"
+            element={<PortfolioEditorPage templateName="space" />} // Replace with actual template name if different
           />
 
           <Route
@@ -60,7 +60,9 @@ function App() {
             element={<AccountSettingsPage />}
           />
         </Route>
-        <Route path="*" element={<NotFoundPage />} />
+        <Route element={<MainLayout />}>
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Routes>
     </>
   )

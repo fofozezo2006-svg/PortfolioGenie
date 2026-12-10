@@ -6,9 +6,21 @@ export const createPortfolio = (body, userId: string) => {
     slug: body.slug,
     description: body.description,
     template: body.template,
+    profile: body.profile,
+    projects: body.projects ?? [],
+    education: body.education ?? [],
     user: userId,
-    projects: body.projects?? [],
-    education: body.education?? [],
+  });
+};
+
+export const updatePortfolio = (id: string, userId: string, body) => {
+  const fields = ["title", "slug", "description", "template", "isPublished", "profile", "projects", "education"];
+  const update = Object.fromEntries(
+    fields.filter((key) => body[key] !== undefined).map((key) => [key, body[key]])
+  );
+  return Portfolio.findOneAndUpdate({ _id: id, user: userId }, update, {
+    returnDocument: "after",
+    runValidators: true,
   });
 };
 
@@ -20,25 +32,6 @@ export const getUserPortfolios = (userId: string) => {
   return Portfolio.find({ user: userId });
 };
 
-export const updatePortfolio = (id: string, userId: string, body) => {
-  return Portfolio.findOneAndUpdate(
-    { _id: id, user: userId },
-    {
-      title: body.title,
-      slug: body.slug,
-      description: body.description,
-      template: body.template,
-      isPublished: body.isPublished,
-    },
-    {
-      returnDocument: "after",
-      runValidators: true,
-      technologies: body.technologies,
-      projects: body.projects,
-      education: body.education,
-    }
-  );
-};
 
 export const getPortfolioBySlug = (slug: string) => {
   return Portfolio.findOne({ slug, isPublished: true});

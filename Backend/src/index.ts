@@ -5,10 +5,12 @@ import cors from "cors";
 import AppError from "./errors/AppError.js";
 import {errorHandler} from "./errors/errorHandler.js";
 import router from "./routes/index.js";
+import path from "path";
 const app = express();
 
 //middlewares
 app.use(express.json());
+app.use(express.static(path.join(process.cwd(), "uploads")));
 app.use(cors())
 app.use(errorHandler);
 app.use(router);

@@ -16,6 +16,7 @@ const projectSchema = new Schema({
   },
   githubUrl: String,
   liveUrl: String,
+  image: String
 });
 
 const educationSchema = new Schema({
