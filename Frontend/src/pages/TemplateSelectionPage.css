@@ -1,0 +1,278 @@
+.template-selection-page,
+.retro-template-modal {
+  --paper: #F5EDD6;
+  --ink: #1D2433;
+  --red: #D8472B;
+  --card-white: #FFFBF0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  color: var(--ink);
+  text-align: left;
+  letter-spacing: normal;
+}
+
+.template-selection-page {
+  background-color: var(--paper);
+  min-height: 100vh;
+}
+
+/* Header */
+.template-selection-page .tsp-header { margin-bottom: 2rem; }
+
+.template-selection-page .tsp-back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.template-selection-page .tsp-back:hover { color: var(--red); }
+
+.template-selection-page .tsp-header h1 {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.template-selection-page .tsp-header p,
+.template-selection-page .template-card-body > p { line-height: 1.55; }
+
+/* Cards */
+.template-selection-page .template-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card-white);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.template-selection-page .template-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.template-selection-page .template-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.template-selection-page .template-title-row h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.template-selection-page .template-tag {
+  background: var(--card-white);
+  padding: 0.1rem 0.55rem;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.template-selection-page .tag-modern { background: #EAB730; }
+.template-selection-page .tag-minimal { background: var(--paper); }
+.template-selection-page .tag-creative { background: var(--red); color: #fff; }
+
+.template-selection-page .template-card-body > ul {
+  margin-bottom: 1.25rem;
+  padding-left: 1.1rem;
+  list-style: square;
+}
+
+.template-selection-page .template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+/* Buttons */
+.template-selection-page .template-actions .btn,
+.retro-template-modal .modal-footer .btn {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.template-selection-page .btn-retro-primary,
+.retro-template-modal .btn-retro-primary {
+  flex: 1;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.template-selection-page .btn-retro-secondary,
+.retro-template-modal .btn-retro-secondary {
+  background: var(--card-white);
+  color: var(--ink);
+}
+
+.template-selection-page .btn-retro-primary:hover,
+.retro-template-modal .btn-retro-primary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.template-selection-page .btn-retro-primary:active,
+.retro-template-modal .btn-retro-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.template-selection-page .btn-retro-secondary:hover,
+.retro-template-modal .btn-retro-secondary:hover { background: var(--paper); }
+
+.template-selection-page .template-actions .btn:disabled,
+.retro-template-modal .modal-footer .btn:disabled { opacity: 0.65; }
+
+.template-selection-page .tsp-back:focus-visible,
+.template-selection-page .template-actions .btn:focus-visible,
+.retro-template-modal .modal-footer .btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+/* Modal */
+.retro-template-modal .modal-content {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.retro-template-modal .modal-header,
+.retro-template-modal .modal-footer { border-color: var(--ink); }
+
+.retro-template-modal .modal-header { border-bottom-width: 2px; }
+.retro-template-modal .modal-footer { border-top-width: 2px; gap: 0.5rem; }
+.retro-template-modal .btn-retro-primary { flex: 0 1 auto; }
+
+.retro-template-modal .modal-title {
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+}
+
+/* Live template previews */
+.tsp-live {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 2px solid #1D2433;
+}
+
+.tsp-live-large {
+  aspect-ratio: auto;
+  height: 65vh;
+  overflow: auto;
+  border: 2px solid #1D2433;
+}
+
+/* Reset the page's typography so templates keep their own look. */
+.tsp-live-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  font-family: var(--bs-body-font-family);
+  color: var(--bs-body-color);
+  line-height: var(--bs-body-line-height);
+  text-align: left;
+}
+
+/* The modal preview is unscaled. The transform keeps fixed navbars inside it. */
+.tsp-live-large .tsp-live-canvas {
+  position: relative;
+  transform: translateZ(0);
+}
+
+/* Below lg the modal is fullscreen, so give the preview more height. */
+@media (max-width: 991.98px) {
+  .tsp-live-large { height: 70vh; }
+}
+
+/* Wireframes */
+.template-selection-page .wireframe,
+.retro-template-modal .wireframe {
+  background: #fff;
+  border-bottom: 2px solid var(--ink);
+}
+
+.retro-template-modal .wireframe-large { border: 2px solid var(--ink); }
+
+.wireframe .wf-bar {
+  display: flex;
+  gap: 5px;
+  padding: 6px 8px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+
+.wireframe .wf-bar span {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--ink);
+}
+
+.wireframe .wf-body {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.wireframe i { position: absolute; display: block; background: var(--ink); }
+
+/* Modern: nav, hero, badges, three project cards */
+.wireframe-modern .wf-nav { inset: 5% 6% auto; height: 4%; }
+.wireframe-modern .wf-hero { inset: 14% 6% auto; height: 34%; background: var(--paper); border: 2px solid var(--ink); }
+.wireframe-modern .wf-cta { top: 34%; left: 12%; width: 22%; height: 8%; background: var(--red); }
+.wireframe-modern .wf-badge { top: 54%; width: 16%; height: 7%; background: #EAB730; border: 2px solid var(--ink); }
+.wireframe-modern .wf-b1 { left: 6%; }
+.wireframe-modern .wf-b2 { left: 25%; }
+.wireframe-modern .wf-b3 { left: 44%; }
+.wireframe-modern .wf-project { top: 68%; width: 27%; height: 25%; background: var(--card-white); border: 2px solid var(--ink); border-top-width: 10px; }
+.wireframe-modern .wf-p1 { left: 6%; }
+.wireframe-modern .wf-p2 { left: 36.5%; }
+.wireframe-modern .wf-p3 { left: 67%; }
+
+/* Minimal: centered type and open space */
+.wireframe-minimal .wf-title { top: 18%; left: 28%; width: 44%; height: 9%; }
+.wireframe-minimal .wf-subtitle { top: 33%; left: 36%; width: 28%; height: 3%; }
+.wireframe-minimal .wf-rule { top: 48%; left: 46%; width: 8%; height: 2px; }
+.wireframe-minimal .wf-line { left: 24%; width: 52%; height: 3%; opacity: 0.35; }
+.wireframe-minimal .wf-l1 { top: 61%; }
+.wireframe-minimal .wf-l2 { top: 70%; }
+.wireframe-minimal .wf-l3 { top: 79%; width: 36%; }
+
+/* Creative: oversized headline and off-center blocks */
+.wireframe-creative .wf-headline { left: 6%; height: 12%; }
+.wireframe-creative .wf-h1 { top: 8%; width: 58%; }
+.wireframe-creative .wf-h2 { top: 24%; width: 40%; background: var(--red); }
+.wireframe-creative .wf-circle { top: 8%; right: 8%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: #EAB730; border: 2px solid var(--ink); }
+.wireframe-creative .wf-panel { top: 45%; right: 6%; width: 48%; height: 40%; background: var(--red); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: rotate(3deg); }
+.wireframe-creative .wf-line { left: 6%; width: 32%; height: 4%; }
+.wireframe-creative .wf-l1 { top: 54%; }
+.wireframe-creative .wf-l2 { top: 65%; width: 24%; }
+.wireframe-creative .wf-strip { bottom: 0; left: 0; width: 100%; height: 8%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .template-selection-page .btn,
+  .retro-template-modal .btn { transition: none; }
+}
