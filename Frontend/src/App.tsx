@@ -21,7 +21,7 @@ function App() {
     <>
       <Routes>
         {/* Pages without Navbar */}
-        <Route path="/test1" element={<GlassTechTemplate />} />
+      
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />

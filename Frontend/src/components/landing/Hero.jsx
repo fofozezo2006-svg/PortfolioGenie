@@ -1,7 +1,9 @@
 import { Button, Col, Container, Row   } from 'react-bootstrap'
 import './Hero.css'
-import heroImg from '../../assets/images/hero-collage.png'
+import heroImg from './assets/images/hero-collage.png'
+import { useNavigate } from 'react-router-dom';
 const Hero = () => {
+  const navigate = useNavigate();
   return (
     <section style={{borderBottom: "3px solid var(--ink)"}}>
       <Container className="hero-container mb-3" >
@@ -13,7 +15,7 @@ const Hero = () => {
             <p className='hero-head-desc'>
               Connect your Github. We publish your project description and build your portfolio in minutes.
             </p>
-            <Button className='make-port-btn'>
+            <Button className='make-port-btn' onClick={() => navigate('/register')}>
               Make my portfolio
             </Button>
           </Col>

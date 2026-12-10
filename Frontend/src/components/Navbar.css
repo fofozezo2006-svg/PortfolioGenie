@@ -25,3 +25,7 @@
     background-color: var(--card-white);
     color: var(--ink);
 }
+
+.brand:hover{
+    cursor: pointer;
+}

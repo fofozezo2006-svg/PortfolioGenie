@@ -1,5 +1,6 @@
 import { type ButtonHTMLAttributes } from "react";
 import { LoaderCircle } from "lucide-react";
+import styles from "../styles/Auth.module.css";
 
 interface AuthButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -17,11 +18,11 @@ const AuthButton = ({
     <button
       {...props}
       disabled={disabled || loading}
-      className="auth-button"
+      className={styles.button}
     >
       {loading ? (
         <>
-          <LoaderCircle className="spinner" size={20} />
+          <LoaderCircle className={styles.spinner} size={20} />
           Processing...
         </>
       ) : (

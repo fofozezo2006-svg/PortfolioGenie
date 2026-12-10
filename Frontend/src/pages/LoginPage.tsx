@@ -4,6 +4,7 @@ import { login } from "../api/authApi";
 import AuthLayout from "../components/AuthLayout";
 import AuthInput from "../components/AuthInput";
 import AuthButton from "../components/AuthButton";
+import styles from "../styles/Auth.module.css";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -48,7 +49,7 @@ const LoginPage = () => {
       title="Welcome back"
       description="Enter your credentials to access your account."
     >
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className={styles.form}>
 
         <AuthInput
           label="Email address"
@@ -70,13 +71,13 @@ const LoginPage = () => {
           required
         />
 
-        <div className="forgot-link">
+        <div className={styles.forgotLink}>
           <Link to="/forgot-password">
             Forgot password?
           </Link>
         </div>
 
-        {error && <div className="error-message">{error}</div>}
+        {error && <div className={styles.error}>{error}</div>}
 
         <AuthButton
           type="submit"
@@ -87,7 +88,7 @@ const LoginPage = () => {
 
       </form>
 
-      <div className="auth-switch">
+      <div className={styles.switch}>
         Don't have an account?
         <Link to="/register"> Create account</Link>
       </div>

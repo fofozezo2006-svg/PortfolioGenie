@@ -5,14 +5,6 @@ import './NotFoundPage.css'
 function NotFoundPage() {
   return (
     <div className="not-found-page min-vh-100 d-flex flex-column">
-      <header className="nf-header">
-        <Container className="py-3 py-md-4">
-          <Link to="/" className="nf-brand">
-            Portfolio Genie
-          </Link>
-        </Container>
-      </header>
-
       <main className="flex-grow-1 d-flex align-items-center py-5">
         <Container>
           <Row className="justify-content-center">

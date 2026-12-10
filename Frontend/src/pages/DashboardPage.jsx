@@ -1,6 +1,6 @@
 import { Button, Col, Row } from "react-bootstrap";
-import StatCard from "../components/StatCard";
-import PortfolioCard from "../components/PortfolioCard";
+import StatCard from "../components/dashboard/StatCard";
+import PortfolioCard from "../components/dashboard/PortfolioCard";
 
 // Replace with real data from your API later
 const portfolios = [

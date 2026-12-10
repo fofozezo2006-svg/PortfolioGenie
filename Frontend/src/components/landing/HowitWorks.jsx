@@ -1,5 +1,5 @@
 import { Col, Container, Row, Card } from "react-bootstrap"
-import './HowItWorks.css'
+import "./HowitWorks.css"
 
 const HowItWorks = () => {
     return (

@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { ShieldCheck } from "lucide-react";
+import styles from "../styles/Auth.module.css";
 
 interface AuthLayoutProps {
   title: string;
@@ -13,26 +14,24 @@ const AuthLayout = ({
   children,
 }: AuthLayoutProps) => {
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-
-        <div className="auth-brand">
-          <div className="brand-icon">
+    <div className={styles.container}>
+      <div className={styles.card}>
+        <div className={styles.brand}>
+          <div className={styles.brandIcon}>
             <ShieldCheck size={26} />
           </div>
           <span>PortfolioGenie</span>
         </div>
 
-        <div className="auth-heading">
+        <div className={styles.heading}>
           <h1>{title}</h1>
           <p>{description}</p>
         </div>
 
         {children}
-
       </div>
 
-      <p className="auth-footer">
+      <p className={styles.footer}>
         © 2026 PortfolioGenie. All rights reserved.
       </p>
     </div>
