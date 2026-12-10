@@ -1,9 +1,50 @@
-import React from 'react'
+import { Button, Col, Row } from "react-bootstrap";
+import StatCard from "../components/StatCard";
+import PortfolioCard from "../components/PortfolioCard";
 
-const DashboardPage = () => {
+// Replace with real data from your API later
+const portfolios = [
+  { id: 1, name: "Portfolio 1", status: "Published" },
+  { id: 2, name: "Portfolio 2", status: "Draft" },
+  { id: 3, name: "Portfolio 3", status: "Published" },
+];
+
+export default function Dashboard({ userName = "Ahmed" }) {
+  const total = portfolios.length;
+  const published = portfolios.filter((p) => p.status === "Published").length;
+  const recent = portfolios.slice(0, 2);
+
   return (
-    <div>DashboardPage</div>
-  )
-}
+    <>
+      <h1>Welcome back, {userName}!</h1>
+      <p className="pg-subtitle">Manage your developer portfolios.</p>
 
-export default DashboardPage
+      <Row className="g-4">
+        <Col xs={12} sm={6} xl={4}>
+          <StatCard label="Total portfolios" value={total} />
+        </Col>
+        <Col xs={12} sm={6} xl={4}>
+          <StatCard label="Published portfolios" value={published} />
+        </Col>
+      </Row>
+
+      <h2 className="pg-section-title">Recent portfolios</h2>
+      <Row className="g-4">
+        {recent.map((p) => (
+          <Col xs={12} sm={6} xl={4} key={p.id}>
+            <PortfolioCard
+              name={p.name}
+              status={p.status}
+              onEdit={() => console.log("Edit", p.id)}
+            />
+          </Col>
+        ))}
+      </Row>
+
+      <div className="pg-actions">
+        <Button className="pg-btn pg-btn-light">View all portfolios</Button>
+        <Button className="pg-btn">+   Create new portfolio</Button>
+      </div>
+    </>
+  );
+}
