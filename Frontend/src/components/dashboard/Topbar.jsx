@@ -1,7 +1,7 @@
 import { Container, Form, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import { pageLinks } from "./pageLinks";
 
-export default function Topbar({ userName = "Ahmed" }) {
+export default function Topbar({ userName = "Ahmed", active, onSelect }) {
   return (
     <Navbar expand="md" sticky="top" collapseOnSelect className="pg-topbar fw-bold">
       <Container fluid className="p-0">
@@ -12,7 +12,11 @@ export default function Topbar({ userName = "Ahmed" }) {
 
         <Navbar.Collapse id="dashboard-navbar">
           {/* Sidebar links: only shown inside the collapsed menu on mobile */}
-          <Nav className="d-md-none pg-mobile-links" activeKey="Dashboard">
+          <Nav
+            className="d-md-none pg-mobile-links"
+            activeKey={active}
+            onSelect={onSelect}
+          >
             {pageLinks.map((label) => (
               <Nav.Link key={label} eventKey={label}>
                 {label}
