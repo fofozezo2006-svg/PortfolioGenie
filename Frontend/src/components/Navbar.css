@@ -1,0 +1,27 @@
+
+.login-btn {
+    background-color: var(--red);
+    color: #FFFFFF;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover,
+.login-btn:hover {
+    background-color: var(--ink);
+    color: #FFFFFF;
+    box-shadow: 4px 4px 0 var(--red);
+    border: 3px solid var(--red);
+}
+.nav-container{
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+.toggle-menu{
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    background-color: var(--card-white);
+    color: var(--ink);
+}
