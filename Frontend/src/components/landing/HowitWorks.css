@@ -1,0 +1,26 @@
+.how-it-works-card{
+    background-color:var(--card-white);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--ink);
+    padding:0 0.5rem;
+}
+.card-title{
+    color: var(--red);
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+.card-title-text{
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.hiw-title{
+    font-size:2.5rem;
+}
+
+@media (max-width:767px){
+    .hiw-title{
+        font-size: 35px;
+    }
+}
