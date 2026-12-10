@@ -10,9 +10,7 @@ import ContactSection from "./components/ContactSection";
 import FooterComponent from "./components/FooterComponent";
 
 // Navbar links. Section ids are prefixed with "glass-" so they cannot collide
-// with the other templates or the host app. Defined outside the component so
-// the array keeps the same identity between renders (the navbar's scroll-spy
-// effect depends on it).
+// with the other templates or the host app.
 const NAV_LINKS = [
   { id: "glass-home", label: "Home" },
   { id: "glass-about", label: "About" },
@@ -22,10 +20,10 @@ const NAV_LINKS = [
   { id: "glass-contact", label: "Contact" },
 ];
 
-// Glass tech template: same `portfolio` prop shape as the other templates
-// (Portfolio schema fields + the `profile` object). View-only.
+
 function GlassTechTemplate({ portfolio }) {
-  const { description, profile, projects = [], education = [] } = portfolio;
+  const { description, profile, projects = [], education = [] } = portfolio;       
+  //this is a destructuring assignment that extracts the description, profile, projects, and education properties from the portfolio object. If projects or education are not provided, they default to empty arrays.
 
   return (
     <div className={styles.template}>

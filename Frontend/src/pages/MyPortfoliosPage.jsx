@@ -1,9 +1,10 @@
-import React from 'react'
+import DashboardLayout from '../components/layout/DashboardLayout.jsx'
+import MyPortfoliosContent from '../components/portfolios/MyPortfoliosContent.jsx'
 
-const MyPortfoliosPage = () => {
+export default function MyPortfoliosPage() {
   return (
-    <div>MyPortfoliosPage</div>
+    <DashboardLayout>
+      <MyPortfoliosContent />
+    </DashboardLayout>
   )
 }
-
-export default MyPortfoliosPage
