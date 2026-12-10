@@ -1,0 +1,59 @@
+.make-port-btn {
+    transform: scale(1.2);
+    background-color: var(--red);
+    color: #FFFFFF;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    margin-left: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: all 0.3s ease;
+}
+.make-port-btn:hover{
+    background-color: var(--ink);
+    color: #FFFFFF;
+    box-shadow: 4px 4px 0 var(--red);
+    border: 3px solid var(--red);
+}
+.hero-container{
+    margin-top: 4rem;
+}
+.hero-head{
+    font-size: 3.5rem;
+    color: var(--ink);
+    font-weight: bold;
+}
+.highlighted-text{
+    color: var(--red);
+}
+.hero-head-desc{
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-top: 2rem;
+    max-width: 500px;
+}
+.hero-card{
+    background-color:var(--card-white);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 1rem;
+}
+.card-subtitle{
+    color:var(--red);
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 767px) {
+    .hero-head{
+        font-size: 42px;
+    }
+    .hero-desc{
+        font-size: 17px;
+    }
+    .img-fluid{
+        display: none;
+    }
+
+}
