@@ -2,11 +2,9 @@
 
 **Build, Customize, and Publish Your Professional Portfolio.**
 
-PortfolioGenie is a full-stack, AI-powered web application that allows developers to create, customize, manage, and publish professional portfolios without having to build a website from scratch.
+PortfolioGenie is a full-stack web application that allows users to create, manage, and publish personalized developer portfolios without having to build a website from scratch.
 
-Users can manage their personal information, showcase their projects and educational background, choose from professionally designed templates, and publish their portfolios through unique, shareable URLs.
-
-PortfolioGenie also integrates AI with GitHub to help developers generate portfolio-ready project descriptions from their public repositories.
+Users can manage their personal information, showcase their projects and educational background, and publish their portfolios through unique, shareable URLs.
 
 ---
 
@@ -14,20 +12,18 @@ PortfolioGenie also integrates AI with GitHub to help developers generate portfo
 
 ### 🔐 Authentication & Authorization
 - User registration and login.
-- Secure password hashing using bcrypt.
+- Secure password hashing.
 - JWT-based authentication.
-- Protected routes and API endpoints.
+- Protected routes.
 - Email verification and password recovery.
-- Update account information and password.
 
 ### 👤 Portfolio Management
-- Create and manage multiple portfolios.
+- Create and manage personal portfolios.
 - Update portfolio information.
 - Add and manage projects.
 - Showcase educational background.
 - Customize portfolio titles and descriptions.
-- Select from different portfolio templates.
-- Upload profile and project images.
+- Choose between different portfolio templates.
 
 ### 🌐 Portfolio Publishing
 - Publish portfolios publicly.
@@ -37,45 +33,42 @@ PortfolioGenie also integrates AI with GitHub to help developers generate portfo
 
 ### 🎨 Portfolio Templates
 
-Choose from professionally designed portfolio templates:
+Choose from different design styles:
+- Modern
+- Minimal
+- Creative
 
-- **Creative:** A visually engaging design for showcasing personal projects and skills.
-- **GlassTech:** A modern design featuring a glass-inspired visual style.
-
-### 🤖 AI-Powered GitHub Integration
-- Connect using a GitHub username.
-- Automatically retrieve public repositories.
-- Filter out forked and archived repositories.
-- Analyze repository information and README content.
+### 🤖 AI Integration
+- Generate portfolio project descriptions using a GitHub username.
+- Automatically retrieve public GitHub repositories.
+- Filter original repositories and exclude forks and archived projects.
 - Generate portfolio-ready project titles and descriptions using Groq AI.
-- Automatically include GitHub repository and live demo URLs when available.
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Backend
-- **Node.js** – JavaScript runtime.
-- **Express.js** – Backend web framework.
-- **TypeScript** – Static typing.
-- **MongoDB** – NoSQL database.
-- **Mongoose** – MongoDB object modeling.
-- **JWT** – Authentication and authorization.
-- **bcrypt** – Password hashing.
-- **Multer** – File uploads.
-- **Sharp** – Image processing.
-- **Nodemailer** – Email delivery.
-- **Groq API** – AI-powered project description generation.
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcrypt
+- Groq AI API
+- Multer
+- Sharp
 
 ### Frontend
-- **React 19** – UI library.
-- **TypeScript** – Static typing.
-- **Vite** – Frontend build tool.
-- **React Router** – Client-side routing.
-- **React Bootstrap** – UI components.
-- **CSS Modules** – Component-scoped styling.
-- **Axios** – HTTP requests and API communication.
-- **ESLint** – Code quality and linting.
+- React 19
+- TypeScript
+- Vite
+- React Router
+- React Bootstrap
+- Axios
+- CSS Modules
+- ESLint
 
 ---
 
@@ -148,12 +141,29 @@ PortfolioGenie/
 │   │   │
 │   │   ├── components/
 │   │   │   ├── dashboard/
+│   │   │   │   ├── PortfolioCard.jsx
+│   │   │   │   ├── Sidebar.jsx
+│   │   │   │   ├── StatCard.jsx
+│   │   │   │   ├── Topbar.jsx
+│   │   │   │   └── dashboard.css
+│   │   │   │
 │   │   │   ├── landing/
+│   │   │   │   ├── assets/
+│   │   │   │   │   └── images/
+│   │   │   │   ├── CalltoAction.jsx
+│   │   │   │   ├── CalltoAction.css
+│   │   │   │   ├── Footer.jsx
+│   │   │   │   ├── Hero.jsx
+│   │   │   │   ├── Hero.css
+│   │   │   │   ├── HowitWorks.jsx
+│   │   │   │   └── HowitWorks.css
+│   │   │   │
 │   │   │   ├── AuthButton.tsx
 │   │   │   ├── AuthInput.tsx
 │   │   │   ├── AuthLayout.tsx
 │   │   │   ├── MainLayout.tsx
 │   │   │   ├── NavBar.jsx
+│   │   │   ├── Navbar.css
 │   │   │   └── ProtectedRoute.tsx
 │   │   │
 │   │   ├── pages/
@@ -163,13 +173,16 @@ PortfolioGenie/
 │   │   │   ├── LandingPage.jsx
 │   │   │   ├── LoginPage.tsx
 │   │   │   ├── MyPortfoliosPage.tsx
+│   │   │   ├── MyPortfoliosPage.module.css
+│   │   │   ├── NotFoundPage.jsx
+│   │   │   ├── NotFoundPage.css
 │   │   │   ├── PortfolioEditorPage.tsx
 │   │   │   ├── PublicPortfolioPage.tsx
 │   │   │   ├── RegisterPage.jsx
 │   │   │   ├── ResetPasswordPage.jsx
 │   │   │   ├── TemplateSelectionPage.jsx
-│   │   │   ├── VerifyResetCodePage.jsx
-│   │   │   └── NotFoundPage.jsx
+│   │   │   ├── TemplateSelectionPage.css
+│   │   │   └── VerifyResetCodePage.jsx
 │   │   │
 │   │   ├── styles/
 │   │   │   ├── AccountSettings.css
@@ -180,11 +193,27 @@ PortfolioGenie/
 │   │   ├── templates/
 │   │   │   ├── template1/
 │   │   │   │   ├── components/
+│   │   │   │   │   ├── AboutSection.jsx
+│   │   │   │   │   ├── ContactSection.jsx
+│   │   │   │   │   ├── EducationSection.jsx
+│   │   │   │   │   ├── FooterComponent.jsx
+│   │   │   │   │   ├── HeroSection.jsx
+│   │   │   │   │   ├── NavbarComponent.jsx
+│   │   │   │   │   ├── ProjectsSection.jsx
+│   │   │   │   │   └── SkillsSection.jsx
 │   │   │   │   ├── CreativeTemplate.jsx
 │   │   │   │   └── CreativeTemplate.module.css
 │   │   │   │
 │   │   │   └── template2/
 │   │   │       ├── components/
+│   │   │       │   ├── AboutSection.jsx
+│   │   │       │   ├── ContactSection.jsx
+│   │   │       │   ├── EducationSection.jsx
+│   │   │       │   ├── FooterComponent.jsx
+│   │   │       │   ├── HeroSection.jsx
+│   │   │       │   ├── NavbarComponent.jsx
+│   │   │       │   ├── ProjectsSection.jsx
+│   │   │       │   └── SkillsSection.jsx
 │   │   │       ├── GlassTechTemplate.jsx
 │   │   │       └── GlassTechTemplate.module.css
 │   │   │
@@ -197,7 +226,6 @@ PortfolioGenie/
 │   ├── index.html
 │   ├── package.json
 │   ├── package-lock.json
-│   ├── README.md
 │   ├── tsconfig.app.json
 │   ├── tsconfig.json
 │   ├── tsconfig.node.json
@@ -219,7 +247,6 @@ Make sure you have installed:
 - Node.js
 - npm
 - MongoDB
-- Git
 
 ### 1. Clone the Repository
 
@@ -235,11 +262,7 @@ Navigate to the Backend directory:
 
 ```bash
 cd Backend
-```
 
-Install dependencies:
-
-```bash
 npm install
 ```
 
@@ -270,7 +293,7 @@ GROQ_API_KEY=your_groq_api_key
 |---|---|
 | `APP_NAME` | Application name |
 | `PORT` | Backend server port |
-| `NODE_ENV` | Application environment |
+| `NODE_ENV` | Application environment (development/production) |
 | `HOST_NAME` | Server hostname |
 | `DB_CONNECTION_URI` | MongoDB connection string |
 | `JWT_SECRET` | Secret key used to sign JWT tokens |
@@ -279,12 +302,20 @@ GROQ_API_KEY=your_groq_api_key
 | `MAIL_PORT` | SMTP server port |
 | `MAIL_USER` | Email account username |
 | `MAIL_PASSWORD` | Email account password |
-| `GROQ_API_KEY` | API key used for AI-powered features |
+| `GROQ_API_KEY` | API key used for Groq AI integration |
 
-Start the backend development server:
+**Note:** Never commit your actual `.env` file or expose sensitive credentials on GitHub. Use placeholder values in `.env.example` instead.
+
+Start the backend:
 
 ```bash
 npm run dev
+```
+
+The backend will run on:
+
+```text
+http://localhost:3000
 ```
 
 ### 3. Setup the Frontend
@@ -293,11 +324,7 @@ Open another terminal and navigate to the Frontend directory:
 
 ```bash
 cd PortfolioGenie/Frontend
-```
 
-Install dependencies:
-
-```bash
 npm install
 ```
 
@@ -313,7 +340,9 @@ VITE_API_URL=http://localhost:3000/api/v1
 |---|---|
 | `VITE_API_URL` | Backend API base URL |
 
-Start the frontend development server:
+**Note:** Vite exposes variables prefixed with `VITE_` to the browser. Never store sensitive credentials or secret API keys in frontend environment variables.
+
+Start the frontend:
 
 ```bash
 npm run dev
@@ -325,19 +354,11 @@ The frontend will be available at:
 http://localhost:5173
 ```
 
-**Important:** Never commit actual environment files or expose sensitive credentials on GitHub. Use `.env.example` files with placeholder values instead. Frontend variables prefixed with `VITE_` are exposed to the browser, so never store secrets in them.
-
 ---
 
 ## 🔗 API Routes
 
-The backend provides RESTful API endpoints for authentication, user management, portfolio management, and AI integration.
-
-Base URL:
-
-```text
-http://localhost:3000/api/v1
-```
+The backend provides RESTful API endpoints for authentication, user management, portfolio management, and AI-powered features.
 
 ### 🔐 Authentication Routes
 
@@ -376,7 +397,7 @@ Base path: `/api/v1/auth`
 
 | Method | Endpoint | Description | Access |
 |---|---|---|---|
-| POST | `/api/v1/ai/github-projects` | Generate portfolio project titles and descriptions using a GitHub username | Public |
+| POST | `/api/v1/ai/github-projects` | Generate portfolio project cards using a GitHub username | Public |
 
 **AI Endpoint Request Body:**
 
@@ -388,18 +409,11 @@ Base path: `/api/v1/auth`
 
 **Response:**
 
-```json
-{
-  "projects": [
-    {
-      "title": "E-Commerce Platform",
-      "description": "A full-stack e-commerce application...",
-      "repoUrl": "https://github.com/username/repository",
-      "liveUrl": "https://example.com"
-    }
-  ]
-}
-```
+Returns generated project information, including:
+- Project title.
+- Project description.
+- GitHub repository URL.
+- Live project URL (if available).
 
 ### Access Levels
 
@@ -408,21 +422,32 @@ Base path: `/api/v1/auth`
 
 ---
 
-## 📌 Development Notes
+## 🏗️ Production Build
 
-- Run the backend and frontend in separate terminals.
-- Make sure MongoDB is running and properly configured.
-- Configure the required environment variables before starting the application.
-- The frontend communicates with the backend through the configured API base URL.
-- AI-powered GitHub integration requires a valid Groq API key.
-- Uploaded profile and project images are stored in the backend's `uploads` directory.
+### Backend
+
+Run the backend build command:
+
+```bash
+npm run build
+```
+
+### Frontend
+
+Navigate to the Frontend directory:
+
+```bash
+cd Frontend
+
+npm run build
+```
+
+The optimized frontend production files will be generated inside the `dist/` directory.
 
 ---
 
 ## 🎯 Project Goals
 
-PortfolioGenie aims to simplify the process of building an online professional presence by providing developers with an accessible platform to showcase their skills, projects, and educational background.
+PortfolioGenie aims to simplify the process of building an online professional presence by providing developers with an accessible platform to showcase their skills, projects, and experience.
 
-By combining customizable portfolio templates, portfolio management tools, and AI-powered GitHub integration, PortfolioGenie makes creating and sharing a professional portfolio simple, efficient, and accessible.
-
----
+The goal is to make creating and sharing a professional portfolio simple, customizable, and accessible to everyone.
