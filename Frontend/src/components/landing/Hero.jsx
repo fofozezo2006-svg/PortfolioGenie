@@ -15,7 +15,7 @@ const Hero = () => {
             <p className='hero-head-desc'>
               Connect your Github. We publish your project description and build your portfolio in minutes.
             </p>
-            <Button className='make-port-btn' onClick={() => navigate('/register')}>
+            <Button className='make-port-btn' onClick={() => navigate('/dashboard')}>
               Make my portfolio
             </Button>
           </Col>
