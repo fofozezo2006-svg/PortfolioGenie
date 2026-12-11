@@ -14,7 +14,7 @@ const findCover = (id) =>
 
 const TEMPLATES = [
   {
-    id: 'creative-dark',
+    id: 'creative',
     name: 'Creative Dark',
     tag: 'Popular',
     description:
@@ -27,7 +27,7 @@ const TEMPLATES = [
     coverImage: findCover('creative-dark'),
   },
   {
-    id: 'glasstech',
+    id: 'glass-tech',
     name: 'GlassTech',
     tag: 'Modern',
     description:
@@ -51,11 +51,14 @@ function TemplateSelectionPage() {
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const chooseTemplate = (templateId) => {
+    console.log(templateId);
     if (isCreating) return;
     setCreatingId(templateId);
     // Simulated create request. Replace with the real API call later.
     timerRef.current = setTimeout(() => {
-      navigate('/dashboard/portfolios/new-portfolio-1/edit', { state: { templateId } });
+    navigate("/dashboard/portfolios/edit", {
+    state: templateId,
+  });
     }, 900);
   };
 
@@ -63,8 +66,8 @@ function TemplateSelectionPage() {
     <div className="template-selection-page">
       <Container className="py-4 py-md-5">
         <header className="tsp-header">
-          <Link to="/dashboard/portfolios" className="tsp-back">
-            ← Back to My Portfolios
+          <Link to="/dashboard" className="dashboardButton">
+            ← Back to Dashboard
           </Link>
           <h1>Create a New Portfolio</h1>
           <p>Choose a design template to get started.</p>

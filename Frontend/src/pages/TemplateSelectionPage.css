@@ -154,3 +154,25 @@
 @media (prefers-reduced-motion: reduce) {
   .template-selection-page .btn.template-choose { transition: none; }
 }
+
+
+.dashboardButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  padding: 10px 16px;
+  border: 1px solid rgba(29, 36, 51, 0.25);
+  border-radius: 6px;
+  background: var(--card-white);
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dashboardButton:hover {
+  border-color: var(--red);
+  background: var(--red);
+  color: #FFFBF0;
+}

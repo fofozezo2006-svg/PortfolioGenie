@@ -98,3 +98,18 @@ export const publishPortfolio = async (id: string) => {
 export const deletePortfolio = async (id: string) => {
   await api.delete(`/portfolios/${id}`);
 };
+
+export type GeneratedProject = {
+  title: string;
+  description: string;
+  repoUrl?: string;
+  liveUrl?: string;
+};
+
+export const generateProjectsFromGithub = async (username: string) => {
+  const { data } = await api.post<{ projects: GeneratedProject[] }>(
+    "/ai/github-projects",
+    { username }
+  );
+  return data.projects;
+};

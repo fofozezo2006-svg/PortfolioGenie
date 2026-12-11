@@ -4,8 +4,7 @@ import * as portfolioApi from "../api/portfolioApi";
 import type { Education, Profile, Project } from "../api/portfolioApi";
 import styles from "../styles/PortfolioEditor.module.css";
 import slugify from "slugify";
-
-// Adjust these imports if your templates are located elsewhere.
+import { useLocation } from "react-router-dom";
 import CreativeTemplate from "../templates/template1/CreativeTemplate";
 import GlassTechTemplate from "../templates/template2/GlassTechTemplate";
 
@@ -77,17 +76,16 @@ function Picture({
   ) : null;
 }
 
-export default function PortfolioEditor({
-  templateName,
-}: {
-  templateName: any;
-}) {
+export default function PortfolioEditor() {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [title, setTitle] = useState("");
   const [profile, setProfile] = useState<Profile>(emptyProfile);
   const [profileFile, setProfileFile] = useState<File>();
+
+  const [ghUser, setGhUser] = useState("");
+  const [generating, setGenerating] = useState(false);
 
   const [projects, setProjects] = useState<Draft[]>([]);
   const [education, setEducationList] = useState<Education[]>([]);
@@ -124,6 +122,7 @@ export default function PortfolioEditor({
   };
 
   // Handle API errors.
+
   const fail = (e: any) => {
     setStatus(
       e.response?.data?.errors?.[0]?.msg ??
@@ -145,14 +144,17 @@ export default function PortfolioEditor({
         setBusy(false);
       })
       .catch((e) => {
+        console.log(e.response?.data);
         fail(e);
         setBusy(false);
       });
   }, [id]);
 
   // The prop takes priority over the saved template.
-  const template = templateName ?? savedTemplate;
-
+  const location = useLocation();
+  const state = location.state;
+  const template = state ?? savedTemplate;
+  console.log(template);
   const Template = template
     ? templates[template as keyof typeof templates]
     : undefined;
@@ -238,12 +240,13 @@ export default function PortfolioEditor({
       if (publish) {
         await portfolioApi.publishPortfolio(saved._id);
       }
-      
+
       navigate(`/portfolio/${slugify(title)}`, {
         replace: true,
       });
       setStatus(publish ? "Published" : "Saved");
-    } catch (e) {
+    } catch (e: any) {
+      console.log(e.response?.data);
       fail(e);
     } finally {
       setBusy(false);
@@ -320,13 +323,53 @@ export default function PortfolioEditor({
       )}
     </label>
   );
+  const importFromGithub = async () => {
+    const username = ghUser.trim();
+    if (!username) return setStatus("Enter a GitHub username.");
 
+    setGenerating(true);
+    setStatus("Reading your repos and writing project cards…");
+
+    try {
+      const generated = await portfolioApi.generateProjectsFromGithub(username);
+
+      setProjects((list) => {
+        const existing = new Set(list.map((p) => p.title.trim().toLowerCase()));
+        const fresh = generated
+          .filter((g) => !existing.has(g.title.trim().toLowerCase()))
+          .map(
+            (g) =>
+              ({
+                key: crypto.randomUUID(),
+                title: g.title,
+                description: g.description,
+              }) as Draft
+          );
+        return [...list, ...fresh];
+      });
+
+      // Prefill the GitHub link if it's empty
+      setProfile((p) =>
+        p.githubProfile
+          ? p
+          : { ...p, githubProfile: `https://github.com/${username}` }
+      );
+
+      setStatus(
+        `Added ${generated.length} project cards. Review and edit them, then save.`
+      );
+    } catch (e: any) {
+      fail(e);
+    } finally {
+      setGenerating(false);
+    }
+  };
   return (
     <div className={styles.page}>
       {/* Header */}
       <header className={styles.bar}>
-        <Link to="/portfolios">
-          ← My Portfolios
+        <Link to="/dashboard" className={styles.dashboardButton}>
+          ← Back to Dashboard
         </Link>
 
         <button
@@ -436,6 +479,30 @@ export default function PortfolioEditor({
           {/* ================= PROJECTS ================= */}
 
           <h2>Projects</h2>
+          
+          <label>
+            Generate from GitHub
+            <input
+              placeholder="GitHub username"
+              value={ghUser}
+              disabled={generating}
+              onChange={(e) => setGhUser(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  importFromGithub();
+                }
+              }}
+            />
+          </label>
+
+          <button
+            type="button"
+            disabled={generating || busy}
+            onClick={importFromGithub}
+          >
+            {generating ? "Generating…" : "✨ Generate project cards with AI"}
+          </button>
 
           {projects.map((p) => (
             <fieldset key={p.key}>

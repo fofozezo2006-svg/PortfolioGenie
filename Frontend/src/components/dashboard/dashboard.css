@@ -200,3 +200,71 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-btn { transition: none; }
 }
+
+/* ---------- loading, error and empty states ---------- */
+
+.pg-state {
+  max-width: 550px;
+  margin-top: 2rem;
+  padding: 2rem;
+  border: 2px solid var(--ink);
+  background: var(--card-white);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.pg-loading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ink);
+}
+
+.pg-loading p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pg-spinner {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 3px solid rgba(29, 36, 51, 0.15);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: pg-spin 0.8s linear infinite;
+}
+
+@keyframes pg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pg-error h2,
+.pg-empty-state h2 {
+  margin-bottom: 0.7rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+}
+
+.pg-error p,
+.pg-empty-state p {
+  margin-bottom: 1.2rem;
+  color: #626575;
+  line-height: 1.6;
+}
+
+.pg-error .pg-btn {
+  margin-top: 0.5rem;
+}
+
+.pg-empty-state {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 2px dashed var(--ink);
+  background: var(--card-white);
+}
+
+.pg-empty-state p {
+  margin-bottom: 0;
+}

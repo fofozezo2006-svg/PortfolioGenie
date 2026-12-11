@@ -1,7 +1,14 @@
 import { Container, Form, Nav, Navbar, NavDropdown } from "react-bootstrap";
-import { pageLinks } from "./pageLinks";
-
+import { useNavigate } from "react-router-dom";
 export default function Topbar({ userName = "Ahmed", active, onSelect }) {
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    navigate("/login", { replace: true });
+  };
+
+  const navigate = useNavigate();
   return (
     <Navbar expand="md" sticky="top" collapseOnSelect className="pg-topbar fw-bold">
       <Container fluid className="p-0">
@@ -17,19 +24,21 @@ export default function Topbar({ userName = "Ahmed", active, onSelect }) {
             activeKey={active}
             onSelect={onSelect}
           >
-            {pageLinks.map((label) => (
-              <Nav.Link key={label} eventKey={label}>
-                {label}
-              </Nav.Link>
-            ))}
+            <Nav.Link onClick={() => navigate("/dashboard")} eventKey="Dashboard">
+              Dashboard
+            </Nav.Link>
+            <Nav.Link onClick={() => navigate("/dashboard/portfolios")} eventKey="MyPortfolios">
+              My Portfolios
+            </Nav.Link>
+            <Nav.Link onClick={() => navigate("/dashboard/portfolios/new")} eventKey="CreateNewPortfolio">
+              Create New Portfolio
+            </Nav.Link>
+            <Nav.Link onClick={() => navigate("/dashboard/settings")} eventKey="AccountSettings">
+              Account Settings
+            </Nav.Link>
           </Nav>
 
-          <Form.Control
-            type="search"
-            placeholder="Search portfolios"
-            aria-label="Search portfolios"
-            className="pg-search my-2 my-md-0 mx-md-auto"
-          />
+
 
           <Nav className="ms-md-auto">
             <NavDropdown
@@ -43,9 +52,9 @@ export default function Topbar({ userName = "Ahmed", active, onSelect }) {
                 </span>
               }
             >
-              <NavDropdown.Item href="#settings">Account settings</NavDropdown.Item>
+              <NavDropdown.Item onClick={() => navigate("/dashboard/settings")} >Account settings</NavDropdown.Item>
               <NavDropdown.Divider />
-              <NavDropdown.Item href="#logout">Log out</NavDropdown.Item>
+              <NavDropdown.Item onClick={handleLogout}>Log out</NavDropdown.Item>
             </NavDropdown>
           </Nav>
         </Navbar.Collapse>

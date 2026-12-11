@@ -11,11 +11,7 @@ const app = express();
 
 //middlewares
 app.use(express.json());
-const uploadsPath = path.join(process.cwd(), "uploads");
-
-console.log("Current working directory:", process.cwd());
-console.log("Uploads directory:", uploadsPath);
-console.log("Directory exists:", fs.existsSync(uploadsPath));
+const uploadsPath = path.join(process.cwd(), "uploads")
 
 app.use("/uploads", express.static(uploadsPath));
   

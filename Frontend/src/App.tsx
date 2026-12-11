@@ -3,9 +3,8 @@ import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage";
-import MyPortfoliosPage from "./pages/MyPortfoliosPage";
+import MyPortfoliosPage from "./pages/MyPortfoliosPage.js";
 import TemplateSelectionPage from "./pages/TemplateSelectionPage";
-import PortfolioEditorPage from "./pages/PortfolioEditorPage.js";
 import AccountSettingsPage from "./pages/AccountSettingsPage";
 import PublicPortfolioPage from "./pages/PublicPortfolioPage.js";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -14,6 +13,7 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import VerifyResetCodePage from "./pages/VerifyResetCodePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import MainLayout from "./components/MainLayout";
+import PortfolioEditor from "./pages/PortfolioEditorPage";
 function App() {
 
   return (
@@ -53,6 +53,7 @@ function App() {
             path="/dashboard/settings"
             element={<AccountSettingsPage />}
           />
+          <Route path="/dashboard/portfolios/edit" element={<PortfolioEditor/>} />
         </Route>
         <Route element={<MainLayout />}>
           <Route path="*" element={<NotFoundPage />} />

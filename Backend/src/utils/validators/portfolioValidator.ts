@@ -56,7 +56,7 @@ const createPortfolioValidationSchema:any = {
     template: {
         optional: true,
         isIn: {
-            options: [["modern", "minimal", "creative"]],
+            options: [["creative","glass-tech"]],
             errorMessage: "Invalid portfolio template",
         },
     },

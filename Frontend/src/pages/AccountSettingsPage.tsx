@@ -14,6 +14,7 @@ import {
   LogOut,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
 import {
   getMe,
   updateMe,
@@ -280,6 +281,9 @@ const AccountSettingsPage = () => {
       {/* Page Header */}
       <header className="settings-header">
         <div>
+          <Link to="/dashboard" className="dashboardButton">
+            ← Back to Dashboard
+          </Link>
           <span className="settings-eyebrow">
             YOUR ACCOUNT
           </span>
