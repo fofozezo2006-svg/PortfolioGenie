@@ -151,6 +151,9 @@ MAIL_HOST=your_mail_host
 MAIL_PORT=your_mail_port
 MAIL_USER=your_mail_username
 MAIL_PASSWORD=your_mail_password
+
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
 | Variable | Description |
@@ -166,6 +169,8 @@ MAIL_PASSWORD=your_mail_password
 | `MAIL_PORT` | SMTP server port |
 | `MAIL_USER` | Email account username |
 | `MAIL_PASSWORD` | Email account password |
+| `GROQ_API_KEY` | Groq Api Key |
+| `GROQ_MODEL` | Groq AI models |
 
 **Note:** Never commit your actual `.env` file or expose sensitive credentials on GitHub. Use placeholder values in `.env.example` instead.
 
@@ -232,9 +237,15 @@ Base path: `/api/v1/auth`
 | PATCH | `/api/v1/portfolios/:id/publish` | Publish a portfolio | Private |
 | GET | `/api/v1/portfolios/slug/:slug` | Get a public portfolio by slug | Public |
 
+### 🤖 AI Routes
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/api/v1/ai/github-projects` | Generate portfolio project cards using a GitHub username and AI | Private |
+
 **Access Levels:**
 - **Public:** Accessible without authentication.
-- **Private:** Requires a valid JWT authentication token.
+- **Private:** Requires a valid JWT authentication token or API key.
 ---
 
 ## 🎯 Project Goals
